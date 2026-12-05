@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RasaLokal - Direktori Kuliner UMKM</title>
+    <link rel="stylesheet" href="UASstyle.css">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">Rasa<span>Lokal.</span></a>
+            <nav>
+                <a href="#home">Beranda</a>
+                <a href="#kuliner">Jelajahi</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#ulasan">Ulasan</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="subtitle">DIREKTORI KULINER DAN UMKM</p>
+            <h1>Temukan Kuliner <span>Favoritmu!</span></h1>
+            <p>
+                Jelajahi berbagai usaha kuliner lokal dengan mudah.
+                Temukan makanan favorit berdasarkan lokasi, jenis makanan,
+                harga, dan ulasan pelanggan.
+            </p>
+            <a href="#kuliner" class="btn">Jelajahi Kuliner</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
+                 alt="Hidangan makanan">
+        </div>
+    </section>
+
+    <section class="container" id="kuliner">
+        <div class="section-title">
+            <p class="subtitle">TEMUKAN PILIHANMU</p>
+            <h2>Jelajahi Kuliner Lokal</h2>
+            <p>Cari usaha kuliner sesuai keinginanmu.</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput"
+                   placeholder="Cari nama makanan atau UMKM...">
+            <button onclick="renderKuliner()">Cari</button>
+        </div>
+
+        <div class="filters">
+            <select id="lokasiFilter">
+                <option value="">Semua Lokasi</option>
+                <option value="Salatiga">Salatiga</option>
+                <option value="Pati">Pati</option>
+                <option value="Semarang">Semarang</option>
+            </select>
+
+            <select id="jenisFilter">
+                <option value="">Semua Jenis Makanan</option>
+                <option value="Makanan Berat">Makanan Berat</option>
+                <option value="Jajanan">Jajanan</option>
+                <option value="Minuman">Minuman</option>
+                <option value="Dessert">Dessert</option>
+            </select>
+
+            <select id="hargaFilter">
+                <option value="">Semua Kisaran Harga</option>
+                <option value="murah">Di bawah Rp15.000</option>
+                <option value="sedang">Rp15.000 - Rp30.000</option>
+                <option value="mahal">Di atas Rp30.000</option>
+            </select>
+
+            <select id="ratingFilter">
+                <option value="">Semua Rating</option>
+                <option value="4">Rating 4 ke atas</option>
+                <option value="4.5">Rating 4,5 ke atas</option>
+            </select>
+        </div>
+
+        <div class="result-info">
+            <span id="jumlahHasil">0 kuliner ditemukan</span>
+            <button class="reset-btn" onclick="resetFilter()">Reset Filter</button>
+        </div>
+
+        <div class="kuliner-grid" id="kulinerList"></div>
+    </section>
+
+    <section class="about" id="tentang">
+        <div class="container">
+            <div class="section-title">
+                <p class="subtitle">TENTANG KAMI</p>
+                <h2>Mengapa RasaLokal?</h2>
+                <p>
+                    Kami membantu masyarakat menemukan kuliner lokal
+                    sekaligus membantu UMKM memperkenalkan produknya.
+                </p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">📍</div>
+                    <h3>Pencarian Lokasi</h3>
+                    <p>Temukan usaha kuliner berdasarkan daerah atau kota.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon">🍜</div>
+                    <h3>Beragam Makanan</h3>
+                    <p>Pilih makanan sesuai kategori yang kamu inginkan.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon">💰</div>
+                    <h3>Harga Terjangkau</h3>
+                    <p>Sesuaikan pilihan kuliner dengan anggaranmu.</p>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-icon">⭐</div>
+                    <h3>Ulasan Pelanggan</h3>
+                    <p>Lihat penilaian pelanggan sebelum memilih kuliner.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="review-section" id="ulasan">
+        <div class="container review-container">
+            <div class="section-title">
+                <p class="subtitle">PENDAPAT PENGGUNA</p>
+                <h2>Berikan Ulasanmu</h2>
+                <p>Bantu pengguna lain menemukan kuliner terbaik.</p>
+            </div>
+
+            <form id="reviewForm">
+                <label for="namaReviewer">Nama</label>
+                <input type="text" id="namaReviewer"
+                       placeholder="Masukkan nama kamu" required>
+
+                <label for="pilihKuliner">Pilih UMKM</label>
+                <select id="pilihKuliner" required>
+                    <option value="">Pilih usaha kuliner</option>
+                </select>
+
+                <label for="nilaiRating">Rating</label>
+                <select id="nilaiRating" required>
+                    <option value="">Pilih rating</option>
+                    <option value="5">★★★★★ - Sangat baik</option>
+                    <option value="4">★★★★ - Baik</option>
+                    <option value="3">★★★ - Cukup</option>
+                    <option value="2">★★ - Kurang</option>
+                    <option value="1">★ - Buruk</option>
+                </select>
+
+                <label for="isiUlasan">Ulasan</label>
+                <textarea id="isiUlasan" rows="4"
+                          placeholder="Bagaimana pengalamanmu?" required></textarea>
+
+                <button type="submit" class="btn">Kirim Ulasan</button>
+            </form>
+
+            <div id="reviewMessage"></div>
+
+            <h3 class="review-heading">Ulasan Terbaru</h3>
+            <div id="reviewList"></div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Rasa<span>Lokal.</span></h2>
+        <p>Jelajahi Kuliner, Dukung UMKM Lokal.</p>
+        <p>© 2026 RasaLokal. All Rights Reserved.</p>
+    </footer>
+
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="tutupDetail()">×</button>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <script src="UASjavascriptt.js"></script>
+</body>
+</html>
